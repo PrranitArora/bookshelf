@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookShelf</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== LIBRARY (main screen) ===================== -->
+  <section id="library-view" class="view">
+    <header class="topbar">
+      <h1 class="brand">📚 BookShelf</h1>
+      <div class="spacer"></div>
+      <button id="open-data-btn" class="btn ghost" title="Open the BookShelf data folder">Open data folder</button>
+      <button id="open-library-btn" class="btn primary" title="Open the folder — drop PDFs here to add them">Open library folder</button>
+    </header>
+
+    <div id="grid" class="grid"></div>
+
+    <div id="empty-state" class="empty hidden">
+      <div class="empty-art">📖</div>
+      <p>Your shelf is empty.</p>
+      <p class="empty-hint">Drop PDF files into the library folder and they'll appear here automatically.</p>
+      <button class="btn primary" id="empty-open-library-btn">Open library folder</button>
+    </div>
+  </section>
+
+  <!-- ===================== READER ===================== -->
+  <section id="reader-view" class="view hidden">
+    <header class="topbar reader-bar">
+      <button id="back-btn" class="btn ghost">← Library</button>
+      <span id="reader-title" class="reader-title"></span>
+      <div class="spacer"></div>
+
+      <div class="tabs">
+        <button id="tab-read" class="tab active">Read</button>
+        <button id="tab-notes" class="tab">Notes</button>
+      </div>
+    </header>
+
+    <!-- Reading pane -->
+    <div id="read-pane" class="reader-body">
+      <div class="reader-toolbar">
+        <button id="prev-btn" class="btn ghost">◀ Prev</button>
+        <span class="page-jump">
+          Page <input id="page-input" type="number" min="1" value="1" /> / <span id="page-total">?</span>
+        </span>
+        <button id="next-btn" class="btn ghost">Next ▶</button>
+
+        <span class="divider"></span>
+
+        <button id="zoom-out" class="btn ghost" title="Zoom out">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button id="zoom-in" class="btn ghost" title="Zoom in">＋</button>
+
+        <span class="divider"></span>
+
+        <button id="bookmark-btn" class="btn ghost" title="Bookmark this page">☆ Bookmark</button>
+        <select id="bookmark-select" class="select" title="Jump to a bookmark">
+          <option value="">Bookmarks…</option>
+        </select>
+      </div>
+
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="pdf-canvas"></canvas>
+      </div>
+
+      <div class="page-notes">
+        <label id="page-notes-label" for="page-notes">Notes for page 1</label>
+        <textarea id="page-notes" placeholder="Jot notes for this page… (saved automatically)"></textarea>
+      </div>
+    </div>
+
+    <!-- Notes pane -->
+    <div id="notes-pane" class="notes-body hidden">
+      <div class="notes-toolbar">
+        <span class="notes-hint">All notes for this book — saved to a .txt you can edit anywhere.</span>
+        <div class="spacer"></div>
+        <button id="notes-reload" class="btn ghost">↻ Reload from disk</button>
+        <button id="notes-external" class="btn ghost">Edit in Notepad</button>
+      </div>
+      <textarea id="book-notes" placeholder="### Page 1&#10;your notes…&#10;&#10;### Page 2&#10;more notes…"></textarea>
+    </div>
+  </section>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
